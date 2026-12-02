@@ -20,6 +20,7 @@ import java.util.TimeZone;
 public class MainActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private TextView clockView, countdownView, statusView, targetView;
+private TextView apiStatsView;
     private Button estimateButton;
     private String selectedGame = "LUCKY JET";                                private long targetMillis = 0L;
     private final ArrayDeque<String> history = new ArrayDeque<>();
