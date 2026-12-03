@@ -1,4 +1,6 @@
 package com.example.luckyjetpremium;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
@@ -24,6 +26,8 @@ public class MainActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private TextView clockView, countdownView, statusView, targetView;
 private TextView apiStatsView;
+    private final ExecutorService apiExecutor =
+        Executors.newSingleThreadExecutor();
     private Button estimateButton;
     private String selectedGame = "LUCKY JET";                                private long targetMillis = 0L;
     private final ArrayDeque<String> history = new ArrayDeque<>();
