@@ -77,12 +77,23 @@ public class MainActivity extends Activity {
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         scroll.setBackgroundColor(0xFF071426);
+        
 
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(20), dp(22), dp(20), dp(24));
         scroll.addView(page);
+ImageView logo = new ImageView(this);
+logo.setImageResource(R.drawable.lucky_jet_logo);
+logo.setAdjustViewBounds(true);
+logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
 
+LinearLayout.LayoutParams logoLp =
+        new LinearLayout.LayoutParams(dp(130), dp(130));
+logoLp.gravity = Gravity.CENTER;
+logoLp.bottomMargin = dp(12);
+
+page.addView(logo, logoLp);
         TextView brand = text("LUCKY JET", 29, 0xFFFFD36A, true);
         brand.setGravity(Gravity.CENTER);
         page.addView(brand, matchWrap());
