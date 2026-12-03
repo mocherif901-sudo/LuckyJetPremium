@@ -167,18 +167,88 @@ page.addView(apiStatsView, statsLp);
         });
 
         setContentView(page);
-    }
+loadApiStats();             
+}
+private void loadApiStats() {
+    apiStatsView.setText("Connexion à la source statistique...");
 
-    private void addHistory(String item) {
-        if (history.size() >= 6) history.removeFirst();
-        history.addLast(item);
-        historyList.removeAllViews();
-        for (String entry : history) {
-            TextView row = text("•  " + entry, 12, 0xFFE7EDF5, false);
-            row.setPadding(0, dp(5), 0, dp(5));
-            historyList.addView(row, matchWrap());
-        }
+    apiExecutor.execute(() -> {
+        HttpURLConnection connection = null;
+
+        try {
+            URL url = new URL(
+                "https://luckyjettracker.com/api/v1/game.json"
+            );
+
+            connection = (HttpURLConnection) url.openConnection();
+            connection.setRequestMethod("GET");
+            connection.setConnectTimeout(10000);
+            connection.setReadTimeout(10000);
+
+            StringBuilder response = new StringBuilder();
+
+            try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(connection.getInputStream())
+            )) {
+                String line;
+
+                while ((line = reader.readLine()) != null) {
+                    response.append(line);
+                }
+            }
+
+            JSONObject root = new JSONObject(response.toString());
+            JSONObject windows = root.getJSONObject("windows");
+            JSONObject stats = windows.getJSONObject("7d");
+            JSONObject meta = root.getJSONObject("meta");
+
+            String rounds = stats.getString("rounds");
+            String rate = stats.getString("bigRatePct");
+            String average = stats.getString("avgMultiplier");
+            String maximum = stats.getJSONObject("max")
+                                 .getString("m");
+
+            String generated = meta.getString("generated_at");
+
+            String result =
+                "LUCKYJETPREMIUM INTELLIGENCE\n\n" +
+                "Période : 7 jours\n" +
+                "Manches simulées : " + rounds + "\n" +
+                "Fréquence 10x+ : " + rate + " %\n" +
+                "Moyenne simulée : " + average + "x\n" +
+                "Maximum modélisé : " + maximum + "x\n\n" +
+                "Source : données simulées\n" +
+                "Génération : " + generated +
+                "\n\nCes chiffres ne prédisent pas les prochains résultats.";
+
+            runOnUiThread(() -> apiStatsView.setText(result));
+
+        } catch (Exception e) {
+            runOnUiThread(() ->
+                apiStatsView.setText(
+                    "Connexion indisponible.\nRéessaie plus tard."
+                )
+            );
+
+    } finally {
+    if (connection != null) {
+        connection.disconnect();
     }
+}
+});
+}
+
+private void addHistory(String item) {
+    if (history.size() >= 6) history.removeFirst();
+    history.addLast(item);
+
+    historyList.removeAllViews();
+    for (String entry : history) {
+        TextView row = text("• " + entry, 12, 0xFFE7EDF5, false);
+        row.setPadding(0, dp(5), 0, dp(5));
+        historyList.addView(row, matchWrap());
+    }
+}
 
     private String format(long millis, String pattern) {
         SimpleDateFormat sdf = new SimpleDateFormat(pattern, Locale.FRANCE);
