@@ -99,7 +99,19 @@ page.addView(gameSelector, matchWrap());
         clockView = text("", 13, 0xFFE7EDF5, true);
         clockView.setGravity(Gravity.CENTER);
         page.addView(clockView, matchWrap());
+apiStatsView = text(
+    "ANALYSE STATISTIQUE\nChargement des données...",
+    14, 0xFFE7EDF5, false
+);
 
+apiStatsView.setPadding(dp(14), dp(18), dp(14), dp(18));
+apiStatsView.setBackground(
+    roundBg(0xFF10243D, 0xFFFFC85A, 1, 14)
+);
+
+LinearLayout.LayoutParams statsLp = matchWrap();
+statsLp.topMargin = dp(18);
+page.addView(apiStatsView, statsLp);
         LinearLayout panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setGravity(Gravity.CENTER);
